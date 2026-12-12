@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зоряний мисливець</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/observer.js" defer></script>
+</head>
+<body>
+    <div id="game" class="game" data-level="0">
+        <div class="planet"></div>
+
+        <!-- JS вороги -->
+        <div id="enemies" class="layer"></div>
+
+        <!--  JS вибухи  -->
+        <div id="fx" class="layer"></div>
+
+        <!-- кабіна: гармати і рамка -->
+        <div class="layer cockpit">
+            <div id="gunL" class="cannon left"></div>
+            <div id="gunR" class="cannon right"></div>
+            <div class="frame"></div>
+        </div>
+
+        <!-- червоний спалах при влучанні -->
+        <div id="hurt" class="layer hurt"></div>
+    </div>
+
+    <!-- Панелі гри -->
+    <div id="hud" class="hud hidden">
+        <div class="panel top-left">
+            <span class="crystal-icon"></span>
+            <span id="gemText">0</span>
+            <span class="score">Рахунок: <span id="scoreText">0</span></span>
+        </div>
+        <div class="panel top-center">
+            <div id="lvlName" class="level-name">Орбіта Землі</div>
+            <div id="leftText" class="small">Ворогів: 0</div>
+        </div>
+        <button id="pauseBtn" class="btn small-btn top-right" type="button">Пауза</button>
+
+        <div class="player">
+            <div class="bar">
+                <div id="hpFill" class="bar-fill"></div>
+                <span id="hpText" class="bar-text">100/100</span>
+            </div>
+            <div class="small">R — ремонт: 3 💎 → +30</div>
+        </div>
+    </div>
+
+    <!-- Головне меню  -->
+    <div id="menu" class="overlay">
+        <h1 class="title">Зоряний мисливець</h1>
+        <button id="newBtn" class="btn" type="button">Нова гра</button>
+        <p id="menuBest" class="help">Рекорд: 0</p>
+        <div class="help">
+            <p>Клікай по ворогах. Рівні йдуть по колу, з кожним колом вороги міцніші.</p>
+            <p>Зі збитого ворога випадає 💎 кристал — встигни клікнути його за 3 секунди.</p>
+            <p>Клавіша <span class="keycap">R</span> — ремонт корабля за 3 💎.</p>
+        </div>
+    </div>
+
+    <!-- Пауза -->
+    <div id="pauseScr" class="overlay hidden">
+        <h2 class="title">Пауза</h2>
+        <button id="resumeBtn" class="btn" type="button">Продовжити</button>
+        <button id="quitBtn" class="btn" type="button">У меню</button>
+    </div>
+
+    <!-- Рівень пройдено -->
+    <div id="winScr" class="overlay hidden">
+        <h2 class="title">Рівень пройдено!</h2>
+        <p id="winText" class="help">Попереду — Астероїдне поле</p>
+        <button id="nextBtn" class="btn" type="button">Далі</button>
+    </div>
+
+    <!-- Програш -->
+    <div id="loseScr" class="overlay hidden">
+        <h2 class="title danger">Корабель знищено</h2>
+        <p id="loseText" class="help">Рахунок: 0</p>
+        <p id="loseBest" class="help">Рекорд: 0</p>
+        <button id="restartBtn" class="btn" type="button">Ще раз</button>
+        <button id="backBtn" class="btn" type="button">У меню</button>
+    </div>
+
+</body>
+</html>

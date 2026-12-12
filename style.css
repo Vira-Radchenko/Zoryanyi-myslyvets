@@ -1,0 +1,515 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    color: #e8f4ff;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    user-select: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Вигляд рівнів */
+
+.game {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #020617 var(--bg) center / cover no-repeat;
+}
+
+/* Номер рівня  */
+.game[data-level="0"] {
+    --bg: url("img/bg/level1.webp");
+}
+
+.game[data-level="1"] {
+    --bg: url("img/bg/level2.webp");
+}
+
+.game[data-level="2"] {
+    --bg: url("img/bg/level3.webp");
+}
+
+.planet {
+    position: absolute;
+    background: center / contain no-repeat;
+    animation: float 14s ease-in-out infinite alternate;
+}
+
+.game[data-level="0"] .planet {
+    right: 9vw;
+    top: 7vh;
+    width: 42vh;
+    height: 42vh;
+    background-image: url("img/planets/earth.webp");
+}
+
+.game[data-level="1"] .planet {
+    left: 4vw;
+    top: 9vh;
+    width: 66vh;
+    height: 38vh;
+    background-image: url("img/planets/gas-giant.webp");
+}
+
+.game[data-level="2"] .planet {
+    right: 11vw;
+    top: 6vh;
+    width: 40vh;
+    height: 40vh;
+    background-image: url("img/planets/alien.webp");
+}
+
+@keyframes float {
+    to {
+        transform: translateY(2vh) rotate(4deg);
+    }
+}
+
+/* Вороги */
+
+#enemies {
+    pointer-events: auto;
+}
+
+.enemy {
+    position: absolute;
+    transform: translate(-50%, -50%); 
+    cursor: crosshair;
+}
+
+.enemy * {
+    pointer-events: none;
+}
+
+.enemy.ufo {
+    width: 15vw;
+}
+
+.enemy.fighter {
+    width: 13vw;
+}
+
+.enemy.boss {
+    width: 32vw;
+}
+
+.enemy img {
+    display: block;
+    width: 100%;
+    animation: hover 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes hover {
+    to {
+        transform: translateY(1.5vh);
+    }
+}
+
+/* смужка життя */
+.hp {
+    position: relative;
+    height: 2.4vh;
+    margin-bottom: 1vh;
+    background: rgba(255, 60, 80, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 0.6vh;
+    overflow: hidden;
+}
+
+.hp-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff3b5c, #ff8a5c);
+    transition: width 0.2s;
+}
+
+.hp-text {
+    position: absolute;
+    left: 0.8vh;
+    top: 0;
+    font-size: 1.7vh;
+    line-height: 2.4vh;
+    font-weight: bold;
+    text-shadow: 0 0 0.4vh #000;
+}
+
+/* влучання: картинка яскравішає */
+.enemy.hit img {
+    filter: brightness(2.2);
+}
+
+/* ворог атакує: ривок уперед */
+.enemy.attack {
+    animation: attack 0.4s ease-out;
+}
+
+@keyframes attack {
+    50% {
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+}
+
+/* кристал випав з ворога, перед зникненням блимає */
+.crystal {
+    position: absolute;
+    width: 5vw;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    animation: crystal 3s linear forwards;
+}
+
+.crystal:hover {
+    filter: brightness(1.4);
+}
+
+@keyframes crystal {
+    0% {
+        margin-top: -6vh;
+        opacity: 0;
+    }
+    10% {
+        margin-top: 0;
+        opacity: 1;
+    }
+    70% {
+        opacity: 1;
+    }
+    77% {
+        opacity: 0.3;
+    }
+    84% {
+        opacity: 1;
+    }
+    91% {
+        opacity: 0.3;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* ворог знищений: збільшується і зникає */
+.enemy.dead {
+    animation: vanish 0.5s ease-out forwards;
+}
+
+@keyframes vanish {
+    to {
+        transform: translate(-50%, -50%) scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* вибух у точці */
+.boom {
+    position: absolute;
+    width: 24vh;
+    height: 24vh;
+    margin: -12vh 0 0 -12vh;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #ffd166 25%, #ff6b2e 50%, rgba(255, 60, 0, 0) 70%);
+    animation: boom 0.6s ease-out forwards;
+}
+
+@keyframes boom {
+    from {
+        transform: scale(0.2);
+        opacity: 1;
+    }
+    to {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* напис, що спливає */
+.popup {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: 3vh;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 0 0.6vh #000;
+    white-space: nowrap;
+    animation: popup 0.9s ease-out forwards;
+}
+
+@keyframes popup {
+    to {
+        margin-top: -8vh;
+        opacity: 0;
+    }
+}
+
+/* червоний спалах по краях екрана */
+.hurt {
+    opacity: 0;
+    background: radial-gradient(ellipse at center, rgba(255, 0, 0, 0) 45%, rgba(255, 0, 30, 0.7) 100%);
+}
+
+.hurt.show {
+    animation: hurt 0.45s ease-out;
+}
+
+@keyframes hurt {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/*  Кабіна коробля гл.героя */
+
+.frame {
+    position: absolute;
+    top: -3%;
+    left: -3%;
+    width: 106%;
+    height: 106%;
+    background: url("img/cockpit/frame.webp") center / 100% 100% no-repeat;
+}
+
+.cannon {
+    position: absolute;
+    top: 60vh;
+    width: 60vh;
+    height: 40vh;
+    background: url("img/cockpit/cannon.webp") center / contain no-repeat;
+}
+
+.cannon.left {
+    left: calc(22vw - 56vh);
+}
+
+/*  гармати коробля */
+.cannon.right {
+    left: calc(78vw - 4vh);
+    transform: scale(-1, 1);
+}
+
+.cannon.left.fire {
+    animation: recoil-left 0.15s ease-out;
+}
+
+.cannon.right.fire {
+    animation: recoil-right 0.15s ease-out;
+}
+
+@keyframes recoil-left {
+    50% {
+        transform: translate(-1.4vh, 1vh);
+    }
+}
+
+@keyframes recoil-right {
+    50% {
+        transform: scale(-1, 1) translate(-1.4vh, 1vh);
+    }
+}
+
+/* Панелі гри */
+
+.hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.panel {
+    position: absolute;
+    top: 2vh;
+    padding: 1vh 2vh;
+    background: rgba(5, 12, 30, 0.6);
+    border: 1px solid rgba(120, 200, 255, 0.35);
+    border-radius: 1vh;
+    font-size: 2.4vh;
+}
+
+.top-left {
+    left: 2vh;
+    display: flex;
+    align-items: center;
+    gap: 1.2vh;
+}
+
+.crystal-icon {
+    width: 3vh;
+    height: 3vh;
+    background: url("img/items/crystal.webp") center / contain no-repeat;
+}
+
+#scoreText {
+    font-weight: bold;
+}
+
+.score {
+    margin-left: 1.5vh;
+    font-size: 2vh;
+}
+
+.top-center {
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.level-name {
+    font-size: 2.6vh;
+    font-weight: bold;
+    color: #49e6ff;
+}
+
+.small {
+    display: inline-block;
+    margin-top: 0.6vh;
+    padding: 0.4vh 1vh;
+    border-radius: 0.8vh;
+    background: rgba(2, 6, 23, 0.75);
+    font-size: 1.7vh;
+}
+
+.top-right {
+    position: absolute;
+    top: 2vh;
+    right: 2vh;
+    pointer-events: auto;
+}
+
+/* корпус гравця */
+.player {
+    position: absolute;
+    left: 2vh;
+    bottom: 2vh;
+    width: 32vw;
+}
+
+.bar {
+    position: relative;
+    height: 4vh;
+    margin-bottom: 0.6vh;
+    background: rgba(255, 60, 80, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 0.8vh;
+    overflow: hidden;
+}
+
+.bar-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff3b5c, #ff8a5c);
+    transition: width 0.25s;
+}
+
+.bar-text {
+    position: absolute;
+    left: 1.2vh;
+    top: 0;
+    font-size: 2.4vh;
+    line-height: 4vh;
+    font-weight: bold;
+    text-shadow: 0 0 0.5vh #000;
+}
+
+/* Меню і екрани */
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.2vh;
+    background: rgba(2, 6, 23, 0.82);
+    text-align: center;
+}
+
+.title {
+    margin: 0 0 2vh;
+    font-size: 8vh;
+    letter-spacing: 0.4vh;
+    color: #8fe9ff;
+    text-shadow: 0 0 2vh rgba(73, 230, 255, 0.8);
+}
+
+.title.danger {
+    color: #ff6b6b;
+    text-shadow: 0 0 2vh rgba(255, 40, 60, 0.8);
+}
+
+.btn {
+    min-width: 30vh;
+    padding: 1.6vh 4vh;
+    font-family: inherit;
+    font-size: 2.8vh;
+    font-weight: bold;
+    color: #e8f4ff;
+    background: linear-gradient(180deg, #1c4f7a, #0d2a45);
+    border: 1px solid #49e6ff;
+    border-radius: 1.2vh;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 2vh rgba(73, 230, 255, 0.6);
+}
+
+.small-btn {
+    min-width: 0;
+    padding: 1vh 2.4vh;
+    font-size: 2vh;
+}
+
+.help {
+    max-width: 70vh;
+    font-size: 2.2vh;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+.help p {
+    margin: 0.6vh 0;
+}
+
+.keycap {
+    display: inline-block;
+    padding: 0 1vh;
+    border: 1px solid #8fe9ff;
+    border-radius: 0.6vh;
+    font-weight: bold;
+}
