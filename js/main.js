@@ -21,3 +21,13 @@ function hideAll() {
         screens[i].classList.add("hidden");
     }
 }
+function newGame() {
+    state = {
+        hp: MAX_HP, 
+        gems: 0,
+        score: 0,
+        lvl: 0,     
+        lap: 1      
+    };
+    startLvl(0);
+}
