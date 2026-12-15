@@ -86,3 +86,13 @@ function hurt(dmg) {
         lose();
     }
 }
+function lose() {
+    playing = false;
+    stopAtk();
+    clear(); 
+    onLose.broadcast();
+    setTimeout(function () {
+        loseText.textContent = "Рахунок: " + state.score;
+        loseScr.classList.remove("hidden");
+    }, 800);
+}
