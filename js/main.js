@@ -104,4 +104,9 @@ function pause() {
     stopAtk();
     pauseScr.classList.remove("hidden");
     onPause.broadcast(true);
+}function resume() {
+    playing = true;
+    pauseScr.classList.add("hidden");
+    startAtk();
+    onPause.broadcast(false);
 }
