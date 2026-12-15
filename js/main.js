@@ -109,4 +109,12 @@ function pause() {
     pauseScr.classList.add("hidden");
     startAtk();
     onPause.broadcast(false);
+}function toMenu() {
+    playing = false;
+    stopAtk();
+    clear();
+    hideAll();
+    hud.classList.add("hidden");
+    menu.classList.remove("hidden");
+    onMenu.broadcast();
 }
