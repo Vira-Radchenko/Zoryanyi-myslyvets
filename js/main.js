@@ -96,3 +96,12 @@ function lose() {
         loseScr.classList.remove("hidden");
     }, 800);
 }
+function pause() {
+    if (!playing) {
+        return; 
+    }
+    playing = false;
+    stopAtk();
+    pauseScr.classList.remove("hidden");
+    onPause.broadcast(true);
+}
