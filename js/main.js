@@ -31,3 +31,13 @@ function newGame() {
     };
     startLvl(0);
 }
+function startLvl(index) {
+    state.lvl = index;
+    showLvl(index);
+    spawn(index);
+    hideAll();
+    hud.classList.remove("hidden");
+    playing = true;
+    startAtk();
+    onLevel.broadcast(index);
+}
