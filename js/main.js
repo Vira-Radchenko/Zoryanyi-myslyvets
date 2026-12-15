@@ -1,0 +1,23 @@
+"use strict";
+
+const MAX_HP = 100; 
+
+let state;           
+let next = 0;        
+let playing = false; 
+
+let hud = document.getElementById("hud");
+let menu = document.getElementById("menu");
+let pauseScr = document.getElementById("pauseScr");
+let winScr = document.getElementById("winScr");
+let winText = document.getElementById("winText");
+let loseScr = document.getElementById("loseScr");
+let loseText = document.getElementById("loseText");
+
+// сховати всі екрани (у кожного екрана клас overlay)
+function hideAll() {
+    let screens = document.querySelectorAll(".overlay");
+    for (let i = 0; i < screens.length; i += 1) {
+        screens[i].classList.add("hidden");
+    }
+}
