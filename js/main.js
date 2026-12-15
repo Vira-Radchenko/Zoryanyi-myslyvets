@@ -41,3 +41,20 @@ function startLvl(index) {
     startAtk();
     onLevel.broadcast(index);
 }
+
+layer.addEventListener("click", function (event) {
+   if (!playing || event.target.classList.contains("crystal")) {
+        return;
+    }
+    fire();
+    onShot.broadcast();
+
+    let enemy = getEnemy(event.target);
+    if (enemy === undefined) {
+        return; 
+    }
+    hit(enemy, event.clientX, event.clientY);
+    if (enemies.length === 0) {
+        win();
+    }
+});
