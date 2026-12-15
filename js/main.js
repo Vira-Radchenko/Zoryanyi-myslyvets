@@ -75,3 +75,14 @@ function win() {
         winScr.classList.remove("hidden");
     }, 1500); 
 }
+function hurt(dmg) {
+    state.hp = Math.max(state.hp - dmg, 0); 
+    flash();
+    popup("12%", "82%", "-" + dmg, "#ff5a5a");
+    onHurt.broadcast();
+    onState.broadcast();
+
+    if (state.hp === 0) {
+        lose();
+    }
+}
