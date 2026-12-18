@@ -93,4 +93,26 @@ function kill(enemy, x, y) {
     onKill.broadcast(enemy);
     onState.broadcast();
 }
+// ===== Атаки ворогів =====
+
+// раз на 2 секунди один з живих ворогів б'є по кораблю
+function startAtk() {
+    timer = setInterval(attack, 2000);
+}
+
+function stopAtk() {
+    clearInterval(timer);
+}
+
+// наступний живий ворог по колу атакує
+function attack() {
+    turn = (turn + 1) % enemies.length;
+    let enemy = enemies[turn];
+
+    enemy.el.classList.add("attack");
+    setTimeout(function () {
+        enemy.el.classList.remove("attack");
+    }, 400);
+    hurt(DMG);
+}
 
