@@ -46,3 +46,51 @@ function clear() {
     enemies = [];
 }
 
+// смужка життя: ширина і текст «3/4»
+function drawBar(enemy) {
+    enemy.el.querySelector(".hp-fill").style.width = enemy.hp / enemy.max * 100 + "%";
+    enemy.el.querySelector(".hp-text").textContent = enemy.hp + "/" + enemy.max;
+}
+
+// знайти живого ворога за його div (для кліку); немає — undefined
+function getEnemy(el) {
+    for (const enemy of enemies) {
+        if (enemy.el === el) {
+            return enemy;
+        }
+    }
+}
+
+// влучання: мінус 1 здоров'я; x, y — точка кліку
+function hit(enemy, x, y) {
+    enemy.hp -= 1;
+    drawBar(enemy);
+    popup(x + "px", y + "px", "-1", "#ffd84a"); // цифра урону підлітає вгору
+
+    // картинка на мить яскравішає
+    enemy.el.classList.add("hit");
+    setTimeout(function () {
+        enemy.el.classList.remove("hit");
+    }, 100);
+
+    onHit.broadcast();
+    if (enemy.hp === 0) {
+        kill(enemy, x, y);
+    }
+}
+
+// ворога знищено: вибух, очки (кристал кидає crystals.js через Observer)
+function kill(enemy, x, y) {
+    enemies.splice(enemies.indexOf(enemy), 1); // прибрати з масиву живих
+    enemy.el.classList.add("dead");
+    boom(x, y);
+    state.score += enemy.score;
+
+    setTimeout(function () {
+        enemy.el.remove(); // анімація зникнення вже закінчилась
+    }, 500);
+
+    onKill.broadcast(enemy);
+    onState.broadcast();
+}
+
